@@ -1,5 +1,7 @@
 package il.ac.tau.cs.software1.bigram;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -78,10 +80,46 @@ public class BigramModel {
      * @post: mVocabulary = prev(mVocabulary)
      * @post: mBigramCounts = prev(mBigramCounts)
      */
-    public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
+    String[] temp = new String[MAX_VOCABULARY_SIZE];
+    int count = 0;
+
+    BufferedReader reader = new BufferedReader(new FileReader(fileName));
+    String line;
+    while ((line = reader.readLine()) != null) {
+        String[] tokens = line.trim().split("\\s+");
+        for (String token : tokens) {
+            String word = normalizeWord(token);
+            if (word == null) {
+                continue; // not a legal word - skip it
+            }
+
+            // Step 1: check whether the word is already in the vocabulary
+            boolean found = false;
+            for (int i = 0; i < count; i++) {
+                if (temp[i].equals(word)) {
+                    found = true;
+                    break;
+                }
+            }
+
+            // Step 2: add it only if it is new and there is still room
+            if (!found && count < MAX_VOCABULARY_SIZE) {
+                temp[count] = word;
+                count++;
+            }
+        }
     }
+    reader.close();
+
+    // Copy into an array of exactly the right length
+    String[] ans = new String[count];
+    for (int i = 0; i < count; i++) {
+        ans[i] = temp[i];
+    }
+    return ans;
+}
+
 
     /*
      * @post: mVocabulary = prev(mVocabulary)
