@@ -126,9 +126,24 @@ public String[] buildVocabularyIndex(String fileName) throws IOException { // Qu
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+    int[][] counts = new int[vocabulary.length][vocabulary.length];
+
+    BufferedReader reader = new BufferedReader(new FileReader(fileName));
+    String line;
+    while ((line = reader.readLine()) != null) {
+        String[] tokens = line.trim().split("\\s+");
+        int prevIndex = ELEMENT_NOT_FOUND; // new line = new sentence
+        for (String token : tokens) {
+            int index = findIndex(vocabulary, normalizeWord(token));
+            if (index != ELEMENT_NOT_FOUND && prevIndex != ELEMENT_NOT_FOUND) {
+                counts[prevIndex][index]++;
+            }
+            prevIndex = index;
+        }   
     }
+    reader.close();
+    return counts;
+}
 
     /*
      * @pre: the method initModel was called (the language model is initialized)
