@@ -54,6 +54,7 @@ public class PacmanPlayer extends PacmanGameObject {
 				inventoryComponent.getInventory().collect(collectible);
 				// c. Add the score, as before - but do NOT destroy the bonus
 				addScore(bonus.bonusScore);
+				}
 		}
 		// Too heavy: do nothing at all
 	}
